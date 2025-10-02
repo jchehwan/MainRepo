@@ -1,0 +1,3 @@
+public/code/connectivity/bosmxmlexport/camel-jms-3.20.1.jar
+public/code/connectivity/bosmxmlexport/camel-spring-3.20.1.jar
+public/code/connectivity/bosmxmlexport/spring-jms-5.3.39.jar

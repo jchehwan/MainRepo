@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<exceptionCodes>
+    <exceptionCode>
+        <category>bosmxmlexport</category>
+        <number>000</number>
+        <description>Unknown exception</description>
+    </exceptionCode>
+</exceptionCodes>

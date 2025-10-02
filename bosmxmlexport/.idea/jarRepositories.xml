@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="RemoteRepositoriesConfiguration">
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="Central Repository" />
+      <option name="url" value="https://repo.maven.apache.org/maven2" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="connectivity-snapshots-external" />
+      <option name="name" value="connectivity-snapshots-external" />
+      <option name="url" value="http://nexus-external/nexus/content/repositories/connectivity-snapshots-external" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="mx-artifacts" />
+      <option name="name" value="mx-artifacts" />
+      <option name="url" value="http://nexus-dev/nexus/content/groups/mx-artifacts/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="onyx-releases-proxy" />
+      <option name="name" value="onyx-releases-proxy" />
+      <option name="url" value="http://nexus-external/nexus/content/repositories/onyx-releases-proxy" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="Maven Central repository" />
+      <option name="url" value="https://repo1.maven.org/maven2" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="dnb-project-thirdparties" />
+      <option name="name" value="dnb-project-thirdparties" />
+      <option name="url" value="https://nx-dnb.cd.murex.com/repository/common-thirdparties/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="dnb-project-common" />
+      <option name="name" value="dnb-project-common" />
+      <option name="url" value="https://nx-dnb.cd.murex.com/repository/common-releases/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="bpm-artifacts" />
+      <option name="name" value="bpm-artifacts" />
+      <option name="url" value="http://ci-bpm/nexus/content/groups/bpm-public/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="packaging-factory-releases" />
+      <option name="name" value="packaging-factory-releases" />
+      <option name="url" value="http://nexus-external/nexus/content/repositories/packaging-factory-releases/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="jboss" />
+      <option name="name" value="jboss" />
+      <option name="url" value="http://repo-dev/nexus/content/repositories/jboss/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="dnb-project" />
+      <option name="name" value="dnb-project" />
+      <option name="url" value="https://nx-dnb.cd.murex.com/repository/dnb-releases/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="connectivity-releases-external" />
+      <option name="name" value="connectivity-releases-external" />
+      <option name="url" value="http://nexus-external/nexus/content/repositories/connectivity-releases-external" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="external" />
+      <option name="name" value="external" />
+      <option name="url" value="https://nx-dnb.cd.murex.com/repository/maven-central-proxy/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="maven-central-org" />
+      <option name="name" value="maven-central-org" />
+      <option name="url" value="http://nexus-external/nexus/content/repositories/maven-central-org" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="cnct-compatibility-releases" />
+      <option name="name" value="cnct-compatibility-releases" />
+      <option name="url" value="http://ci-bpm/nexus/content/repositories/cnct-compatibility-releases/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="jboss.community" />
+      <option name="name" value="JBoss Community repository" />
+      <option name="url" value="https://repository.jboss.org/nexus/content/repositories/public/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="mx-signed-artifacts" />
+      <option name="name" value="mx-signed-artifacts" />
+      <option name="url" value="http://nexus-dev/nexus/content/groups/mx-signed-artifacts/" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="onyx-snapshots-proxy" />
+      <option name="name" value="onyx-snapshots-proxy" />
+      <option name="url" value="http://nexus-external/nexus/content/repositories/onyx-snapshots-proxy/" />
+    </remote-repository>
+  </component>
+</project>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><deployment>
+  <apiVersion>1</apiVersion>
+  <service>bosmxmlexport</service>
+  <components>
+    <component>
+      <name>bosmxmlexport</name>
+      <replicas>
+        <replica>
+          <name>bosmxmlexport-1</name> <!-- interface nickname -->
+          <ports>
+            <port label="BPM_JMX">8098</port>
+          </ports>
+        </replica>
+        <!--replica>
+          <name>bosmxmlexport-2</name>
+          <ports>
+		    <port label="BPM_JMX">8099</port>
+		 </ports>
+        </replica-->
+      </replicas>
+    </component>
+  </components>
+</deployment>

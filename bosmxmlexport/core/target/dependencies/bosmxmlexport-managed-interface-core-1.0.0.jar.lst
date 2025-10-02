@@ -1,0 +1,12 @@
+------- INCLUDED DOWNLOAD FILES -------
+
+------- INCLUDED FILES -------
+public/code/IBM_MQ/com.ibm.mq.allclient.jar
+public/code/IBM_MQ/com.ibm.mq.traceControl.jar
+public/code/IBM_MQ/fscontext.jar
+public/code/IBM_MQ/providerutil.jar
+public/code/connectivity/bosmxmlexport/bosmxmlexport-managed-interface-core-1.0.0-1.0.0.jar
+public/code/connectivity/bosmxmlexport/camel-jms-3.20.1.jar
+public/code/connectivity/bosmxmlexport/camel-spring-3.20.1.jar
+public/code/connectivity/bosmxmlexport/spring-jms-5.3.39.jar
+

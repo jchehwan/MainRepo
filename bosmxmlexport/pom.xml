@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.murex.bpm.parent</groupId>
+        <artifactId>bpm-parent-interface</artifactId>
+        <version>v3.1.64_7845360-250915-1937-7071075</version>
+    </parent>
+
+    <groupId>com.murex.mks.interfaces.export</groupId>
+    <artifactId>bosmxmlexport-managed-interface-parent</artifactId>
+    <packaging>pom</packaging>
+	<version>${revision}</version>
+
+    <name>bosmxmlexport Managed Interface</name>
+
+    <properties>
+        <murex.version>3.1.64_7845360-250915-1937-7071075</murex.version>
+        <camel.version>3.20.1</camel.version>
+        <bpm.component.version>${murex.version}</bpm.component.version>
+		<revision>1.0.0</revision>
+        <murex.bpm.modules>bpc=${murex.version}</murex.bpm.modules>
+    </properties>
+
+    <modules>
+        <module>core</module>
+        <module>install</module>
+    </modules>
+
+</project>

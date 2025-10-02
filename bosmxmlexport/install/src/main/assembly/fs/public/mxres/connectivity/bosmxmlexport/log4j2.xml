@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Configuration package="com.murex.logging.collectiblelogs.log4j2">
+    <Appenders>
+        <Console name="console">
+            <PatternLayout pattern="[%X{camel.exchangeId}] %d [%t] %p %c: %m%n"/>
+        </Console>
+        <File name="file" fileName="logs/connectivity/bosmxmlexport/${nickname}.log">
+            <PatternLayout pattern="[%X{camel.exchangeId}] %d [${nickname}] [%t] %p %c: %m%n"/>
+        </File>
+<!-- By default these loggers are disabled -->
+<!--        <File name="routes" fileName="logs/connectivity/bosmxmlexport/${nickname}-routes.log">-->
+<!--            <PatternLayout>-->
+<!--                <pattern>%d [${nickname}] [%t] %p %c: %m%n</pattern>-->
+<!--            </PatternLayout>-->
+<!--        </File>-->
+<!--        <File name="monitoring" fileName="logs/connectivity/bosmxmlexport/${nickname}-monitoring.log">-->
+<!--            <PatternLayout>-->
+<!--                <pattern>%d [${nickname}] [%t] %p %c: %m%n</pattern>-->
+<!--            </PatternLayout>-->
+<!--        </File>-->
+        <File name="bpc" fileName="logs/bpm/bpc.log">
+            <Collectible
+                    domain="BPM-BPC"
+                    subDomain="bosmxmlexport"
+                    component="${nickname}"
+                    host="${hostname}"
+                    pid="${pid}"
+            ></Collectible>
+        </File>
+    </Appenders>
+    <Loggers>
+        <!-- One logger name per Camel Route id -->
+        <Logger name="bosmxmlexport" level="INFO">
+            <AppenderRef ref="routes"/>
+        </Logger>
+        <Logger name="monitoring" level="INFO" additivity="false">
+            <AppenderRef ref="monitoring"/>
+        </Logger>
+        <Logger name="murex.connectivity" level="INFO"></Logger>
+        <Logger name="org.jboss.weld" level="INFO"></Logger>
+        <Logger name="org.apache.camel" level="INFO"></Logger>
+        <Logger name="bpm.bpc" level="INFO">
+            <AppenderRef ref="bpc"/>
+        </Logger>
+        <Root level="INFO">
+            <AppenderRef ref="console"/>
+            <AppenderRef ref="file"/>
+        </Root>
+    </Loggers>
+</Configuration>

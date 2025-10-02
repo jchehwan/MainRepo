@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<object>
+<tradeIdCode>10</tradeIdCode>
+<tradeNumber>10</tradeNumber>
+<tradeReportType>NEWT</tradeReportType>
+<status>Accepted</status>
+<message>Optional Message if provided.</message>
+</object>

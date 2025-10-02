@@ -1,0 +1,255 @@
+Technical Documentation Template
+================================
+Owner <MUREX S.A.S>
+v1, 2016
+
+:numbered:
+[[Interface_description]]
+Interface description
+---------------------
+{empty} +
+
+:numbered:
+[[Problem_background]]
+Problem background
+~~~~~~~~~~~~~~~~~~
+It must contain the business explanation about what the interface does from a functional perspective, the purpose and what financial instruments it covers. No technical details are expected for this section.
+
+- For a proper definition please follow it with Business Analyst.
+{empty} +
+
+:numbered:
+[[Delivered_solution]]
+Delivered solution
+~~~~~~~~~~~~~~~~~~
+It must describe the solution being delivered from a technical perspective.
+{empty} +
+
+:numbered:
+[[Context_diagram]]
+Context diagram
+~~~~~~~~~~~~~~~
+It must contain an architectural context diagram, containing overall picture for delivered solution. The diagram must contain:
+
+- *System* - the system being designed, treated as a “black box” (having at least the Connector and Camel Routes as a single box), with its internal structure hidden
+- *External Entities* - external financial sources and protocols used to communicate with (e.g. FTP, HTTP, etc.). If it is the case, it can describe the people, groups and other entities that the system interacts with
+- *Connections* - the links between the external entities and the system being designed including connection types (e.g. synchronous, asynchronous)
+{empty} +
+- *Key* - bottom right corner, as a legend
+
+[ditaa,high-level-design]
+....
+                        +----------------------------+
+                        |cEEE                        |
+                        |     ? Managed Interface    |
+                        |                            |
+                        +----------------------------+
++--------------+        :                            :
+|cF99          |        |   +--------------------+   |
+|   External   |   ?    |   |cFFA                |   |      +---------------------+
+|   Financial  +- - - - - ->+     Connector      |   |      |cEEE                 |
+|   Provider   |        :   |                    |   |      |    MUREX Services   |
+|              |        |   +---------+----------+   |      |                     |
++--------------+        |             |              |      +---------------------+
+                        |             |?             |      :                     :
+                        |             |              |      |                     |
+                        |   +---------+----------+   |      |  +---------------+  |
+                        |   |cFFA Camel Route(s) |   |   ?  |  | cGRE          |  |
+                        |   +--------------------+------------>+   ? Service   |  |
+                        |   |                    |   |      |  |               |  |
+                        |   +--------------------+   |      |  +---------------+  |
+                        |                            |      |                     |
+                        +----------------------------+      +---------------------+
+
+                                                                 /----------------\
+                                                                 | Key            |
+                                                                 |                |
+                                                                 | synch message |
+                                                                 | -------------> |
+                                                                 |                |
+                                                                 | async message |
+                                                                 |  - - - - - - > |
+                                                                 |                |
+                                                                 \----------------/
+....
+{empty} +
+
+:numbered:
+[[Configuration_parameters]]
+Configuration parameters
+~~~~~~~~~~~~~~~~~~~~~~~~
+It must describe all external configuration files, including a short description for each. There is no need to detail properties inside each file, since they should be properly described in property files.
+{empty} +
+
+:numbered:
+[[Stash_URL]]
+Stash URL
+~~~~~~~~~
+It must contain the interface Stash repository URL
+
+- If the interface depends on connector / model / transformation, please specify all Stash repositories URLs
+{empty} +
+
+_alias_ Managed Interface GIT URL:
+===================================================================
+ - http://ci-external/stash/scm/mt/alias-managed-interface.git
+===================================================================
+
+:numbered:
+[[Interface_structure]]
+Interface structure
+-------------------
+{empty} +
+
+:numbered:
+[[Routes_overview]]
+Routes overview
+~~~~~~~~~~~~~~~
+It should contain a detailed routes diagram, including:
+
+- *Camel routes* including their ids and descriptions (as they are declared in the code). *NB:* if there are plenty of them, just the most significant ones, there should be a balance
+- *External MX endpoints* (e.g. Trade Repository, SMC, MDRS, etc.)
+- *External integration sources* (e.g. Queues, File Systems, Web/Rest Services, APIs, etc.)
+- *Connections* between routes / endpoints / sources including communication type (e.g. synchronous, asynchronous)
+
+{empty} +
+
+:numbered:
+[[Routes_description]]
+Routes description
+~~~~~~~~~~~~~~~~~~
+It must contain a short description and purpose for each route from above diagram (Route Id, Route URI and details). Details should be relevant but not superfluous (e.g. if the route name is "Unmarshall" please void in the description to describe it as "unmarshall message").
+{empty} +
+
+Examples:
+
+*Send MxML to trade repository route* _(Route Id)_
+{empty} +
+
+* Route URI: `direct:sendToTradeRepositoryEndpoint`
+* Route for sending MxML files to the Trade Repository and checking the result received synchronously _(Route details)_
+
+:numbered:
+[[Connectivity_2.0_features]]
+Connectivity 2.0 features
+-------------------------
+This section should detail all framework features used by Interface in the format [Category]:[Sub-category]:[Feature]. Full list of Connectivity 2.0 features can be found here http://ci-external/wiki/display/OPC/Pre-release+Validation+Strategy
+{empty} +
+
+Examples:
+
+* Endpoint:mx-broker
+
+* Api:Readback:BO-Contract
+* Api:Readback:BO-Event
+
+:numbered:
+[[Services_used]]
+Non-connectivity features and additional services used
+-----------------------------------------------------
+This section should detail extra features or services used which are not part of the Connectivity. For example, all 3rd party featutes or services belonging to external APIs or systems must be added here.
+If there is not the case, please explicitly mention this, as below:
+
+* There are no non-connectivity features nor any additional services used.
+{empty} +
+
+:numbered:
+[[Message_structure]]
+Message structure
+-----------------
+This section should describe the message structure, by emphasizing the:
+
+- *BODY* - message object type (e.g. plain text, custom POJO wrapper)
+- *HEADERS* - just important/significant ones, including their types
+{empty} +
+
+[ditaa,message-structure]
+....
+/------------------------\
+|cFFA                    |
+|    MESSAGE CONTENT     |
+|                        |
+| /--------------------\ |
+| |                    | |
+| |       HEADER       | |
+| |                    | |
+| \--------------------/ |
+|                        |
+| /--------------------\ |
+| |                    | |
+| |        BODY        | |
+| |                    | |
+| \--------------------/ |
+|                        |
+\------------------------/
+....
+{empty} +
+
+:numbered:
+[[Message_flow_diagrams]]
+Message flow diagrams
+---------------------
+This section should contain message activity diagrams (or sequence diagrams) to describe representative message states, transitions, mappings, transformations, etc., during processing.
+
+_It is up to developer to choose between an activity diagram and a sequence diagram._
+
+_Example of activity message flow diagram:_
+[plantuml,activity-diagram]
+....
+(*) --> [FPML Message] "External Financial Provider Message"
+
+--> [MX Mapping Formulae] "Call Mapping Formulae"
+if "Formulae unmapped ?" then
+	-left-> [Throw Exception] (*)
+else
+	--> [FPML To FlatMxMl] "FlatMxMl Transformation"
+	--> [FlatMxMl To MxMl] "MxMl Transformation"
+endif
+....
+{empty} +
+
+:numbered:
+[[Process_flow_diagrams]]
+Process flow diagrams
+---------------------
+This section should contain at least two sequence diagrams for processing flows. It should mainly cover the end to end chain.
+
+- *INBOUND* - describing all important classes/modules reached by an incoming flow
+- *OUTBOUND* - describing all important classes/modules reached by an outgoing flow
+{empty} +
+
+_Example of inbound processing flow:_
+[plantuml,sequence-diagram]
+....
+Input_Queue_Route -> Process_Route: identify message type
+Process_Route_Route -> Trade_Repository_Route: process message
+Trade_Repository_Route -> Trade_Repository_Route: send to Trade Repository message
+Trade_Repository_Route -> Process_Route: message imported
+....
+
+:numbered:
+[[Additional_explanations_and_non-trivial_algorithms]]
+Additional explanations and non-trivial algorithms
+--------------------------------------------------
+This section should be detailed only non-trivial algorithms
+
+Examples:
+
+- Custom message aggregation mechanism
+- Custom batching mechanism
+- Custom exception handling mechanism
+- Custom parallel processing mechanism
+- Critical section mechanism
+- Custom recovery mechanism
+{empty} +
+
+:numbered:
+[[Technology_rationale]]
+Technology rationale
+--------------------
+It should contain only additional 3rd party libraries used, excluding the usual technology stack agreed to develop Interfaces (usual ones).
+
+Example:
+
+- In terms of technologies used, there are just the usual ones used to develop Interfaces, except a 3rd party library provided by the Omgeo CTM platform: DciWebSession.
+{empty} +

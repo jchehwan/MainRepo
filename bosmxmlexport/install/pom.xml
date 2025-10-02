@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.murex.mks.interfaces.export</groupId>
+        <artifactId>bosmxmlexport-managed-interface-parent</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <packaging>pom</packaging>
+
+    <artifactId>bosmxmlexport-managed-interface-install</artifactId>
+
+    <name>bosmxmlexport Managed Interface Install</name>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>murex.maven.plugins</groupId>
+                <artifactId>download-generator-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>generate</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>assemble</goal>
+                        </goals>
+                        <configuration>
+                            <artifacts>
+                                <artifact>
+                                    <groupId>com.murex.mks.interfaces.export</groupId>
+                                    <artifactId>bosmxmlexport-managed-interface-core</artifactId>
+                                    <version>${project.version}</version>
+                                    <type>download</type>
+                                </artifact>
+                                <!--<artifact>
+                                    <groupId>com.murex.mks.interfaces.export</groupId>
+                                    <artifactId>bosmxmlexport-managed-interface-gui</artifactId>
+                                    <version>${project.version}</version>
+                                    <type>download</type>
+                                </artifact>-->
+                            </artifacts>
+                            <outputArchivePath>${project.build.directory}/archive</outputArchivePath>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <configuration>
+                    <descriptors>
+                        <descriptor>src/main/assembly/assembly.xml</descriptor>
+                    </descriptors>
+                    <appendAssemblyId>false</appendAssemblyId>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>make-assembly</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <dependencies>
+
+        <!-- packaging dependencies -->
+
+        <dependency>
+            <groupId>com.murex.mks.interfaces.export</groupId>
+            <artifactId>bosmxmlexport-managed-interface-core</artifactId>
+            <version>${project.version}</version>
+            <optional>true</optional>
+        </dependency>
+<!--
+        <dependency>
+            <groupId>com.murex.mks.interfaces.export</groupId>
+            <artifactId>bosmxmlexport-managed-interface-gui</artifactId>
+            <version>${project.version}</version>
+            <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>com.murex.mks.interfaces.export</groupId>
+            <artifactId>datadictionary-objects-bosmxmlexport-mapping</artifactId>
+            <version>${project.version}</version>
+            <type>zip</type>
+        </dependency>
+
+        <dependency>
+            <groupId>com.murex.mks.interfaces.export</groupId>
+            <artifactId>bosmxmlexport-managed-interface-workflow-contract</artifactId>
+            <version>${project.version}</version>
+            <type>zip</type>
+        </dependency>
+
+        <dependency>
+            <groupId>com.murex.mks.interfaces.export</groupId>
+            <artifactId>bosmxmlexport-managed-interface-rules</artifactId>
+            <version>${project.version}</version>
+        </dependency>-->
+
+    </dependencies>
+</project>

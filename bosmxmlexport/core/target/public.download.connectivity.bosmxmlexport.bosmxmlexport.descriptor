@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<downloadFileDescriptor>
+  <anchorName>bosmxmlexport_INTERFACE</anchorName>
+  <memoryDownloadAnchorName>MEMORY</memoryDownloadAnchorName>
+  <downloadFilePath>public.download.connectivity.bosmxmlexport.bosmxmlexport.download</downloadFilePath>
+  <repository>
+    <artifacts>
+      <artifact>
+        <key>com.murex.mks.interfaces.export:bosmxmlexport-managed-interface-core:jar:1.0.0</key>
+        <path>public/code/connectivity/bosmxmlexport/bosmxmlexport-managed-interface-core-1.0.0-1.0.0.jar</path>
+      </artifact>
+      <artifact>
+        <key>org.apache.camel:camel-jms:jar:3.20.1</key>
+        <path>public/code/connectivity/bosmxmlexport/camel-jms-3.20.1.jar</path>
+        <directDependency>true</directDependency>
+        <usedBys>
+          <usedBy>com.murex.connectivity.api:connectivity-api-core:jar:v3.1.64_7845360-250915-1937-7071075</usedBy>
+          <usedBy>com.murex.connectivity.api:connectivity-api-test:jar:v3.1.64_7845360-250915-1937-7071075</usedBy>
+        </usedBys>
+      </artifact>
+      <artifact>
+        <key>org.apache.camel:camel-spring:jar:3.20.1</key>
+        <path>public/code/connectivity/bosmxmlexport/camel-spring-3.20.1.jar</path>
+        <usedBys>
+          <usedBy>org.apache.camel:camel-jms:jar:3.20.1</usedBy>
+        </usedBys>
+      </artifact>
+      <artifact>
+        <key>org.springframework:spring-jms:jar:5.3.39</key>
+        <path>public/code/connectivity/bosmxmlexport/spring-jms-5.3.39.jar</path>
+        <usedBys>
+          <usedBy>murex.connectivity.core:managed-interface-mx-spring-bom:pom:v3.1.64_7845360-250915-1937-7071075</usedBy>
+          <usedBy>org.apache.camel:camel-jms:jar:3.20.1</usedBy>
+        </usedBys>
+      </artifact>
+    </artifacts>
+  </repository>
+</downloadFileDescriptor>

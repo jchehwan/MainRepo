@@ -1,0 +1,6 @@
+Type: default
+ObjectType: objectType
+ExternalId: alternateID
+InternalId: internalId
+PayloadLabel: bodyLabel
+PayloadFormat: bodyFormat

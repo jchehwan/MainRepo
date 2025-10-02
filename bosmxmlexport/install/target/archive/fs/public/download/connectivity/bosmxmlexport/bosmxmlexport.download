@@ -1,0 +1,20 @@
+<ClassLoader>
+    <PhysicalDownLoad>
+        <MxAnchor Code="MQ-JARS">
+            <File Check="Y">public/code/IBM_MQ/com.ibm.mq.allclient.jar</File>
+            <File Check="Y">public/code/IBM_MQ/fscontext.jar</File>
+            <File Check="Y">public/code/IBM_MQ/providerutil.jar</File>
+            <File Check="Y">public/code/IBM_MQ/com.ibm.mq.traceControl.jar</File>
+        </MxAnchor>
+        <MxAnchor Code="bosmxmlexport_INTERFACE">
+            <File Check="Y">public/code/connectivity/bosmxmlexport/bosmxmlexport-managed-interface-core-1.0.0-1.0.0.jar</File>
+            <File Check="Y">public/code/connectivity/bosmxmlexport/camel-jms-3.20.1.jar</File>
+            <File Check="Y">public/code/connectivity/bosmxmlexport/camel-spring-3.20.1.jar</File>
+            <File Check="Y">public/code/connectivity/bosmxmlexport/spring-jms-5.3.39.jar</File>
+        </MxAnchor>
+    </PhysicalDownLoad>
+    <MemoryDownload>
+        <ClassFiles>
+        </ClassFiles>
+    </MemoryDownload>
+</ClassLoader>
